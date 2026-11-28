@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoinRadar — Crypto Anomaly &amp; Risk Radar</title>
+<meta name="description" content="Live crypto anomaly & risk radar powered only by the CoinMarketCap Keyless Public API. Market regime, unusual movers, dead-coin detector, DEX risk radar.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">◉</div>
+    <div>
+      <h1>CoinRadar <span class="tag">Crypto Anomaly &amp; Risk Radar</span></h1>
+      <p class="sub">Built for the DoraHacks <strong>Build with CMC: API Hackathon (Round 2)</strong> — Track: Data &amp; Visualisation.
+      Every number below comes from the <strong>CoinMarketCap Keyless Public API</strong> (no API key). No other data source.</p>
+    </div>
+  </div>
+  <div class="legend" id="legend">
+    <span class="badge live">LIVE</span> just fetched from CMC
+    <span class="badge cached">CACHED</span> inside TTL, not re-fetched
+    <span class="badge stale">STALE</span> refresh failed — last-good data
+    <span class="badge missing">NO DATA</span> nothing fetched yet
+    <button id="refreshBtn" type="button">↻ Refresh now</button>
+    <span id="clock" class="clock"></span>
+  </div>
+</header>
+
+<main>
+  <!-- Panel 1: Market Regime -->
+  <section class="panel" id="panel-regime" aria-label="Market regime">
+    <div class="panel-head">
+      <h2>1 · Market Regime</h2>
+      <span class="panel-state" data-state-for="regime">…</span>
+    </div>
+    <p class="hint">Fear &amp; Greed, BTC dominance, total market cap, 24h volume, Altcoin Season Index and the CMC100 index — the weather report for crypto.</p>
+    <div class="regime-grid">
+      <div class="gauge-card">
+        <div id="fgGauge"></div>
+        <div class="fg-label" id="fgLabel">Fear &amp; Greed — no data yet</div>
+        <div class="fg-time" id="fgTime"></div>
+      </div>
+      <div class="stat-grid" id="regimeStats"></div>
+    </div>
+    <div class="sources" id="regimeSources"></div>
+  </section>
+
+  <!-- Panel 2: Unusual Movers -->
+  <section class="panel" id="panel-movers" aria-label="Unusual movers">
+    <div class="panel-head">
+      <h2>2 · Unusual Movers radar</h2>
+      <span class="panel-state" data-state-for="movers">…</span>
+    </div>
+    <p class="hint"><strong>Volume spike = volume_24h ÷ market_cap.</strong>
+      A score of 1.00 means one day's trading volume equalled the coin's entire market cap.
+      A big 24h move with a high spike was backed by unusually heavy trading for that coin's size;
+      a big move with a tiny spike moved on thin volume. Universe: top 300 coins by market cap.</p>
+    <div class="movers-grid">
+      <div>
+        <h3>▲ Top gainers · 24h</h3>
+        <div id="gainers"></div>
+      </div>
+      <div>
+        <h3>▼ Top losers · 24h</h3>
+        <div id="losers"></div>
+      </div>
+      <div>
+        <h3>◆ Highest volume spike</h3>
+        <div id="topSpike"></div>
+      </div>
+    </div>
+    <div class="sources" id="moversMeta"></div>
+  </section>
+
+  <!-- Panel 3: The Graveyard -->
+  <section class="panel" id="panel-graveyard" aria-label="The Graveyard">
+    <div class="panel-head">
+      <h2>3 · The Graveyard <span class="tagline">— dead-coin detector</span></h2>
+      <span class="panel-state" data-state-for="graveyard">…</span>
+    </div>
+    <p class="hint"><strong>Rule:</strong> percent_change_90d ≤ −90% <em>and</em> volume_24h / market_cap &lt; 0.01, among the top 1000 coins by market cap.
+      These coins are <strong>down 90%+ in 90 days with near-zero trading</strong>. That is a warning pattern, not proof a coin is dead — it may be delisted, migrated, or simply illiquid.</p>
+    <div class="big-count"><span id="graveCount">—</span><span class="big-count-label">coins match the graveyard rule</span></div>
+    <div class="table-wrap">
+      <table id="graveTable">
+        <thead><tr><th>#</th><th>Coin</th><th>Price</th><th>90d change</th><th>Vol / MCap</th><th>Volume 24h</th><th>Market cap</th></tr></thead>
+        <tbody><tr><td colspan="7" class="empty">Loading…</td></tr></tbody>
+      </table>
+    </div>
+    <div class="sources" id="graveMeta"></div>
+  </section>
+
+  <!-- Panel 4: DEX Risk -->
+  <section class="panel" id="panel-dex" aria-label="DEX risk radar">
+    <div class="panel-head">
+      <h2>4 · DEX Risk radar</h2>
+      <span class="panel-state" data-state-for="dex">…</span>
+    </div>
+    <p class="hint"><strong>Risk score 0–100 (higher = riskier):</strong>
+      honeypot +40 · mintable +15 · high holder concentration +15 · liquidity &lt; $10k +15 ($10k–$50k +8) · liquidity-removal event +15 · vendor security level "high risk" +10 · each extra flag (transfer pausable, blacklisted, unusual buy/sell tax, any other vendor hit) +5, capped at 100.
+      Security flags come from CMC's third-party scan (Go+); CMC does not verify them. A score is a screening signal, not investment advice.</p>
+    <div class="table-wrap">
+      <table id="dexTable">
+        <thead><tr><th>Risk</th><th>Pair</th><th>Network / DEX</th><th>Price</th><th>Liquidity</th><th>Vol 24h</th><th>Flags</th><th>Security</th></tr></thead>
+        <tbody><tr><td colspan="8" class="empty">Loading…</td></tr></tbody>
+      </table>
+    </div>
+    <div class="sources" id="dexMeta"></div>
+  </section>
+
+  <section class="panel foot" aria-label="About this data">
+    <h2>How to read this page</h2>
+    <ul>
+      <li><strong>LIVE</strong> — the number was fetched from CoinMarketCap in this load. <strong>CACHED</strong> — served from our cache inside its time-to-live (listings 120s, regime 300s, DEX 180s) and labelled as such, never shown as live. <strong>STALE</strong> — the refresh failed (usually the anonymous-access limit, error 1022) so the last-good value is shown with its exact fetch time. <strong>NO DATA</strong> — nothing has ever been fetched successfully for that panel.</li>
+      <li>Every CoinMarketCap call this server makes is logged to <code>data/api-evidence.jsonl</code> — one JSON line per attempt, with status, error code and credit count. That log is the visible evidence of real API use.</li>
+      <li>Source: CoinMarketCap Keyless Public API only — <code>listings/latest</code>, <code>global-metrics/quotes/latest</code>, <code>fear-and-greed/latest</code>, <code>altcoin-season-index/latest</code>, <code>index/cmc100-latest</code>, <code>dex/spot-pairs/latest</code>, <code>dex/security/detail</code>, <code>dex/liquidity-change/list</code>.</li>
+      <li>Not financial advice. Graveyard and risk flags are patterns in public data, not verdicts.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  CoinRadar · DoraHacks Build with CMC: API Hackathon (Round 2) · Data: CoinMarketCap Keyless Public API · <a href="/api/status">API status (JSON)</a>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

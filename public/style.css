@@ -1,0 +1,88 @@
+/* CoinRadar — dark radar theme. No external assets. */
+:root {
+  --bg: #0b0f14; --panel: #12181f; --panel2: #0e141a; --line: #22303d;
+  --text: #e8eef2; --muted: #93a5b1; --dim: #647684;
+  --green: #2fbf71; --red: #ef5350; --amber: #ffb300; --blue: #42a5f5; --purple: #ab47bc;
+  --live: #2fbf71; --cached: #42a5f5; --stale: #ffb300; --missing: #ef5350;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--blue); }
+code { background: #1c2833; padding: 1px 5px; border-radius: 4px; font-size: .85em; }
+
+.top { padding: 22px 22px 12px; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; }
+.brand { display: flex; gap: 14px; max-width: 900px; }
+.logo { font-size: 40px; line-height: 1; color: var(--green); }
+h1 { margin: 0; font-size: 26px; letter-spacing: .3px; }
+h1 .tag { font-size: 14px; color: var(--muted); font-weight: 500; }
+.sub { margin: 6px 0 0; color: var(--muted); font-size: 13.5px; max-width: 760px; }
+.legend { font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; align-content: flex-start; }
+.legend button { background: #1c2833; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; cursor: pointer; font-size: 13px; }
+.legend button:hover { border-color: var(--green); }
+.clock { color: var(--dim); }
+
+main { max-width: 1180px; margin: 0 auto; padding: 18px 18px 8px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin-bottom: 18px; }
+.panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+h2 { margin: 0; font-size: 19px; }
+h2 .tagline { font-size: 13px; color: var(--muted); font-weight: 500; }
+h3 { margin: 4px 0 8px; font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+.hint { color: var(--muted); font-size: 13.5px; margin: 8px 0 14px; }
+.hint strong { color: var(--text); }
+.sources { margin-top: 12px; font-size: 12px; color: var(--dim); display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.sources b { color: var(--muted); }
+
+.badge { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: .6px; }
+.badge.live { background: #0f2e1e; color: var(--live); border: 1px solid var(--live); }
+.badge.cached { background: #0e2233; color: var(--cached); border: 1px solid var(--cached); }
+.badge.stale { background: #33270a; color: var(--stale); border: 1px solid var(--stale); }
+.badge.missing { background: #331414; color: var(--missing); border: 1px solid var(--missing); }
+.panel-state { font-size: 12px; color: var(--muted); }
+
+.regime-grid { display: grid; grid-template-columns: 260px 1fr; gap: 18px; align-items: start; }
+.gauge-card { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 12px; text-align: center; }
+.fg-label { font-weight: 700; font-size: 16px; margin-top: 2px; }
+.fg-time { font-size: 12px; color: var(--dim); }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+.stat { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.stat .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+.stat .v { font-size: 20px; font-weight: 700; margin-top: 2px; }
+.stat .s { font-size: 12px; color: var(--dim); }
+.up { color: var(--green); } .down { color: var(--red); }
+
+.movers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.mrow { display: grid; grid-template-columns: 26px 1fr auto auto; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid #1a242e; font-size: 13.5px; }
+.mrow .rk { color: var(--dim); }
+.mrow .sym { font-weight: 700; }
+.mrow .nm { color: var(--muted); font-size: 12px; display: block; }
+.mrow .chg { font-weight: 700; text-align: right; }
+.mrow .spike { color: var(--muted); font-size: 12px; text-align: right; }
+.mrow .spike b { color: var(--text); }
+.bar { height: 5px; border-radius: 3px; background: #1c2833; margin-top: 3px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--green); }
+.bar.neg i { background: var(--red); }
+.bar.spike i { background: var(--purple); }
+
+.big-count { display: flex; align-items: baseline; gap: 12px; margin: 4px 0 12px; }
+.big-count span:first-child { font-size: 44px; font-weight: 800; color: var(--red); line-height: 1; }
+.big-count-label { color: var(--muted); }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th { text-align: left; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .4px; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+td { padding: 8px 10px; border-bottom: 1px solid #1a242e; }
+td.num, th.num { text-align: right; }
+td.empty { color: var(--dim); text-align: center; padding: 22px; }
+.risk-pill { display: inline-block; min-width: 34px; text-align: center; font-weight: 800; border-radius: 6px; padding: 3px 8px; }
+.risk-LOW { background: #0f2e1e; color: var(--green); }
+.risk-MEDIUM { background: #33270a; color: var(--amber); }
+.risk-HIGH { background: #3a1d10; color: #ff8a65; }
+.risk-CRITICAL { background: #331414; color: var(--red); }
+.flag { display: inline-block; background: #2a1a12; color: #ffab91; border: 1px solid #5d2d1a; border-radius: 4px; padding: 1px 6px; margin: 1px 2px 1px 0; font-size: 11.5px; }
+.sec-ok { color: var(--green); } .sec-part { color: var(--amber); }
+.foot ul { margin: 8px 0 4px; padding-left: 20px; color: var(--muted); font-size: 13.5px; }
+.foot li { margin-bottom: 6px; }
+footer { text-align: center; color: var(--dim); font-size: 12.5px; padding: 10px 0 26px; }
+@media (max-width: 720px) {
+  .regime-grid { grid-template-columns: 1fr; }
+  h1 { font-size: 21px; }
+}
